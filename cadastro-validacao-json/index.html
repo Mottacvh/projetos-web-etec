@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <title>Objetos em Colunas Responsivas</title>
+    <style>
+        h1{text-align: center;}
+        .v { color: green; font-weight: bold; }
+        .vm { color: red; font-weight: bold; }
+        .w3-input { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header><h1>Objetos em Colunas Responsivas</h1></header>
+
+    <div class="w3-row">
+
+        <!-- Coluna esquerda - Cadastro -->
+        <div class="w3-col m1 w3-center"><p><br></p></div>
+
+        <div class="w3-col m4 w3-center">
+            <form class="w3-container" id="fc">
+                <h2>CADASTRO</h2>
+
+                <label class="w3-text-blue"><b>Matrícula</b></label>
+                <input class="w3-input w3-border" type="number" id="f1" min="1" max="5">
+
+                <label class="w3-text-blue"><b>Nome</b></label>
+                <input class="w3-input w3-border" type="text" id="f2">
+
+                <label class="w3-text-blue"><b>Nota</b></label>
+                <input class="w3-input w3-border" type="number" id="f3" step="0.1">
+
+                <br>
+                <button class="w3-btn w3-blue" type="button" onclick="cad()">CADASTRAR</button>
+                <button class="w3-btn w3-green" type="button" onclick="exportarJSON()">Exportar JSON</button>
+                
+                <br><br>
+                <div id="rc"></div>
+            </form>
+        </div>
+
+        <div class="w3-col m2 w3-center"><p><br></p></div>
+
+        <!-- Coluna direita - Leitura -->
+        <div class="w3-col m4 w3-center">
+            <form class="w3-container" id="fl">
+                <h2>LEITURA</h2>
+
+                <label class="w3-text-blue"><b>Matrícula</b></label>
+                <input class="w3-input w3-border" type="number" id="f4" min="1" max="5">
+
+                <br>
+                <button class="w3-btn w3-blue" type="button" onclick="ler()">LER</button>
+                <button class="w3-btn w3-teal" type="button" onclick="document.getElementById('importFile').click()">
+                    Importar JSON
+                </button>
+                
+                <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)">
+
+                <br><br>
+                <div id="rl"></div>
+            </form>
+        </div>
+
+        <div class="w3-col m1 w3-center"><p><br></p></div>
+    </div>
+
+    <script>
+        class Aluno {
+            constructor(m = 0, n = "", nt = 0) {
+                this.m = m;
+                this.n = n;
+                this.nt = nt;
+            }
+        }
+
+        // Array para armazenar os alunos (mais fácil de trabalhar que variáveis separadas)
+        let alunos = [
+            new Aluno(), new Aluno(), new Aluno(),
+            new Aluno(), new Aluno()
+        ];
+
+        function cad() {
+            let x = parseInt(document.getElementById('f1').value);
+            let y = document.getElementById('f2').value.trim();
+            let z = parseFloat(document.getElementById('f3').value);
+
+            const d = document.getElementById('rc');
+
+            if (isNaN(x) || x < 1 || x > 5) {
+                d.innerHTML = `<div class="vm">Matrícula deve estar entre 1 e 5</div>`;
+                return;
+            }
+            if (!y) {
+                d.innerHTML = `<div class="vm">Nome não pode estar vazio</div>`;
+                return;
+            }
+            if (isNaN(z)) {
+                d.innerHTML = `<div class="vm">Nota inválida</div>`;
+                return;
+            }
+
+            // Atualiza o aluno (índice 0 = matrícula 1)
+            alunos[x - 1].m = x;
+            alunos[x - 1].n = y;
+            alunos[x - 1].nt = z;
+
+            d.innerHTML = `<div class="v">Aluno ${x} cadastrado com sucesso!</div>`;
+            document.getElementById('fc').reset();
+        }
+
+        function ler() {
+            let w = parseInt(document.getElementById('f4').value);
+            const d = document.getElementById('rl');
+
+            if (isNaN(w) || w < 1 || w > 5) {
+                d.innerHTML = `<div class="vm">Matrícula inválida (1 a 5)</div>`;
+                return;
+            }
+
+            const aluno = alunos[w - 1];
+            if (aluno.m === 0) {
+                d.innerHTML = `<div class="vm">Aluno ${w} ainda não foi cadastrado</div>`;
+            } else {
+                d.innerHTML = `
+                    <b>Matrícula:</b> ${aluno.m}<br>
+                    <b>Nome:</b> ${aluno.n}<br>
+                    <b>Nota:</b> ${aluno.nt}
+                `;
+            }
+        }
+
+        // ====================== EXPORTAR JSON ======================
+        function exportarJSON() {
+            const dados = {
+                alunos: alunos.map(aluno => ({
+                    matricula: aluno.m,
+                    nome: aluno.n,
+                    nota: aluno.nt
+                }))
+            };
+
+            const jsonString = JSON.stringify(dados, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'alunos.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // ====================== IMPORTAR JSON ======================
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const conteudo = JSON.parse(e.target.result);
+                    
+                    if (conteudo.alunos && Array.isArray(conteudo.alunos)) {
+                        conteudo.alunos.forEach((alunoImportado, index) => {
+                            if (index < 5) {
+                                alunos[index].m = alunoImportado.matricula || 0;
+                                alunos[index].n = alunoImportado.nome || "";
+                                alunos[index].nt = alunoImportado.nota || 0;
+                            }
+                        });
+
+                        document.getElementById('rl').innerHTML = 
+                            `<div class="v">Arquivo JSON importado com sucesso!<br>${conteudo.alunos.length} alunos carregados.</div>`;
+                    } else {
+                        throw new Error("Formato inválido");
+                    }
+                } catch (err) {
+                    document.getElementById('rl').innerHTML = 
+                        `<div class="vm">Erro ao importar JSON: Arquivo inválido ou corrompido.</div>`;
+                }
+            };
+            reader.readAsText(file);
+
+            // Limpa o input para permitir importar o mesmo arquivo novamente
+            event.target.value = '';
+        }
+    </script>
+</body>
+</html>

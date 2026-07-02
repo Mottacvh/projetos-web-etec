@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+   
+    <title>Cadastrando objetos</title>
+    <style>
+        body{
+            background-color: lightblue;
+            font-size: 80%;
+        }
+        header{
+            position: fixed;
+            top: 0%;
+            left: 0%;
+            height: 10%;
+            width: 100%;
+            text-align: center;
+        }
+        nav{
+            position: fixed;
+            top: 10%;
+            left: 0%;
+            height: 10%;
+            width: 100%;
+        }
+        main{
+            position: fixed;
+            top: 20%;
+            left: 0%;
+            height: 70%;
+            width: 100%;
+            overflow: auto;
+        }
+        footer{
+            position: fixed;
+            top: 90%;
+            left: 0%;
+            height: 10%;
+            width: 100%;
+            text-align: center;
+        }
+        table{
+            text-align: justify;
+        }
+        h1{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header><h1>Prova</h1></header>
+    <nav></nav>
+    <main>
+        <h1>Cadastrando aluno</h1>
+        <div class="w3-row w3-padding">
+            <div class="w3-col m1 w3-center" >
+                <p><br></p>
+            </div>
+            <div class="w3-col m4  w3-center">
+                <table>
+                    <form id="formcad">
+                    <tr><td colspan="2"><b>Preencha os campos para cadastrar!</b></td><td></td></tr>
+                    <tr><td>Nome:</td><td><input id="f1" type="text"></td></tr>
+                    <tr><td>Documento:</td><td><input id="f2" type="text"></td></tr>
+                    <tr><td>Telefone/WhatsApp:</td><td><input id="f3" type="text"></td></tr>
+                    <tr><td>E-mail:</td><td><input id="f10" type="mail"></td></tr>
+                    <tr><td><b>Endereço:</b></td><td></td></tr>
+                    <tr><td>CEP(somente números):</td><td><input id="f4" type="text"></td></tr>
+                    <tr><td><button type="button" class="w3-btn w3-blue" onclick="busca()">BUSCAR CEP</button></td><td id="ende"></td></tr>
+                    <tr><td>Rua:</td><td><input id="f5" type="text"></td></tr>
+                    <tr><td>Número:</td><td><input id="f6" type="text"></td></tr>
+                    <tr><td>Bairro:</td><td><input id="f7" type="text"></td></tr>
+                    <tr><td>Cidade:</td><td><input id="f8" type="text"></td></tr>
+                    <tr><td>Estado:</td><td><input id="f9" type="text"></td></tr>
+                    <tr><td><button type="button" class="w3-btn w3-blue" onclick="cad()">CADASTRAR</button></td><td></td></tr>
+                </form>    
+                </table>
+            </div>
+            <div class="w3-col m2  w3-center" >
+                <p><br></p>
+            </div>
+            <div class="w3-col m4  w3-center" >
+                <table>
+                    <tr><td colspan="2"><b>Busque pelo número de documento para exibir!</b></td><td></td></tr>
+                    <tr><td><input type="file" id="arquivo" accept=".json" class="w3-input w3-border" style="margin-top:10px;"></td><td></td></tr>
+                    <tr><td></td><td><button type="button" class="w3-btn w3-blue" onclick="importar()">Importar e exibir</button></td></tr>
+                </table>
+            <div id="mostra" style="text-align: justify;"></div>
+            </div>
+            <div class="w3-col m1  w3-center" >
+                <p><br></p>
+            </div>
+          </div>
+
+          <br><hr><br>
+
+          <h1>Vinculando ao curso</h1>
+          <div class="w3-row w3-padding">
+              <div class="w3-col m1 w3-center" >
+                  <p><br></p>
+              </div>
+              <div class="w3-col m4  w3-center">
+                <table>
+                    <tr><td colspan="2"><b>Busque o aluno pelo número de documento.</b></td><td></td></tr>
+                    <tr><td><input type="file" id="arquivovinc" accept=".json" class="w3-input w3-border" style="margin-top:10px;"></td><td></td></tr>
+                    <tr><td><button type="button" class="w3-btn w3-blue" onclick="importarvinc()">Importar Aluno</button></td><td></td></tr>
+                </table>
+                  <table>
+                      <form id="formvinc">
+                      <tr><td><b>Dados do aluno:</b></td><td></td></tr>
+                      <tr><td colspan="2"><b>Preencha os campos para cadastrar!</b></td><td></td></tr>
+                      <tr><td>Nome:</td><td><input id="v1" type="hidden"><span id="vi1"></span></td></tr>
+                      <tr><td>Documento:</td><td><input id="v2" type="hidden"><span id="vi2"></span></td></tr>
+                      <tr><td>Telefone/WhatsApp:</td><td><input id="v3" type="hidden"><span id="vi3"></div></td></tr>
+                      <tr><td>E-mail:</td><td><input id="v4" type="hidden"><span id="vi4"></span></td></tr>
+                      <tr><td>CEP:</td><td><input id="v5" type="hidden"><span id="vi5"></span></td></tr>
+                      <tr><td>Rua:</td><td><input id="v6" type="hidden"><span id="vi6"></span></td></tr>
+                      <tr><td>Número:</td><td><input id="v7" type="hidden"><span id="vi7"></span></td></tr>
+                      <tr><td>Bairro:</td><td><input id="v8" type="hidden"><span id="vi8"></span></td></tr>
+                      <tr><td>Cidade:</td><td><input id="v9" type="hidden"><span id="vi9"></span></td></tr>
+                      <tr><td>Estado:</td><td><input id="v10" type="hidden"><span id="vi10"></span></td></tr>
+                      <tr><td><b>Dados do curso:</b></td><td></td></tr>
+                      <tr><td>Codigo do curso:</td><td><input id="v11" type="text"><span id="vi11"></div></td></tr>
+                      <tr><td>Curso:</td><td><input id="v12" type="text"><span id="vi12"></span></td></tr>
+                      <tr><td>Duração:</td><td><input id="v13" type="text"><span id="vi13"></span></td></tr>
+                      <tr><td><button type="button" class="w3-btn w3-blue" onclick="cad2()">Vincular</button></td><td></td></tr>
+                  </form>    
+                  </table>
+              </div>
+              <div class="w3-col m2  w3-center" >
+                  <p><br></p>
+              </div>
+              <div class="w3-col m4  w3-center" >
+                  <table>
+                      <tr><td colspan="2"><b>Busque pelo número de documento doa luno e do curso para exibir!</b></td><td></td></tr>
+                      <tr><td><input type="file" id="arquivo3" accept=".json" class="w3-input w3-border" style="margin-top:10px;"></td><td></td></tr>
+                      <tr><td></td><td><button type="button" class="w3-btn w3-blue" onclick="importarvinc()">Exibir vínculo</button></td></tr>
+                  </table>
+              <div id="mostra2" style="text-align: justify;"></div>
+              </div>
+              <div class="w3-col m1  w3-center" >
+                  <p><br></p>
+              </div>
+            </div>
+  
+    </main>
+    <footer><h1>Programação WEB III - Professor James Willian</h1></footer>
+
+    <script>
+        async function busca(){
+        const cep = document.getElementById('f4').value;
+        const campoEndereco = document.getElementById('ende');
+        campoEndereco.innerHTML = "Buscando...";
+        try{
+        const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if(!resposta.ok){
+            throw new Error(`Não foi possivel conectar o servidor!`);
+            }
+            const obj = await resposta.json();
+        if(obj.erro){
+            throw new Error(`CEP não Encontrado!`);
+        }
+        document.getElementById('f5').value = obj.logradouro;
+        document.getElementById('f7').value = obj.bairro;
+        document.getElementById('f8').value = obj.localidade;
+        document.getElementById('f9').value = obj.uf;
+        campoEndereco.innerHTML = ``;}
+        catch (erro){ campoEndereco.innerHTML = `<p style="color:red;">Erro: ${erro.message}</p>`;}
+    }
+
+
+    function cad() {
+    const cadastro = {
+        Nome: document.getElementById("f1").value,
+        Documento: document.getElementById("f2").value,
+        Telefone: document.getElementById("f3").value,
+        Email: document.getElementById("f10").value,
+        Rua: document.getElementById("f5").value,
+        Numero: document.getElementById("f6").value,
+        Bairro: document.getElementById("f7").value,
+        Cidade: document.getElementById("f8").value,
+        Estado: document.getElementById("f9").value,
+        Cep: document.getElementById("f4").value
+        };
+        exportarParaJSON(cadastro, `Documento_${cadastro.Documento}.json`);
+    }
+
+    function exportarParaJSON(objeto, nome) { 
+    
+        const jsonString = JSON.stringify(objeto, null, 2);
+        const blob = new Blob([jsonString], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nome;
+        link.click();
+
+        URL.revokeObjectURL(url); // limpando a memória
+        document.getElementById("formcad").reset(); // limpa o form
+    }
+
+function importar() { 
+    const leitor = new FileReader();
+    leitor.onload = () => exibirDados(JSON.parse(leitor.result)); 
+    leitor.readAsText(document.getElementById('arquivo').files[0]);
+}
+
+function exibirDados(cadastro) {
+    document.getElementById('mostra').innerHTML = 
+        `<p><b>Nome:</b> ${cadastro.Nome}</p>
+        <p><b>Documento:</b> ${cadastro.Documento}</p>
+        <p><b>Telefone/WhatsApp:</b> ${cadastro.Telefone}</p>
+        <p><b>E-mail:</b> ${cadastro.Email}</p>
+        <p><b>Rua:</b> ${cadastro.Rua}</p>
+        <p><b>Numero:</b> ${cadastro.Numero}</p>
+        <p><b>Bairro:</b> ${cadastro.Bairro}</p>
+        <p><b>Cidade:</b> ${cadastro.Cidade}</p>
+        <p><b>Estado:</b> ${cadastro.Estado}</p>
+        <p><b>CEP:</b> ${cadastro.Cep}</p>`; 
+}
+
+function importarvinc() { 
+    const leitor = new FileReader();
+    leitor.onload = () => exibirDadosvinc(JSON.parse(leitor.result)); 
+    leitor.readAsText(document.getElementById('arquivovinc').files[0]);
+}
+
+function exibirDadosvinc(cadastro) {
+    document.getElementById('vi1').innerHTML = `${cadastro.Nome}`;
+    document.getElementById('v1').value = `${cadastro.Nome}`; 
+    document.getElementById('vi2').innerHTML = `${cadastro.Documento}`;
+    document.getElementById('v2').value = `${cadastro.Documento}`; 
+    document.getElementById('vi3').innerHTML = `${cadastro.Telefone}`;
+    document.getElementById('v3').value = `${cadastro.Telefone}`; 
+    document.getElementById('vi4').innerHTML = `${cadastro.Email}`;
+    document.getElementById('v4').value = `${cadastro.Email}`; 
+    document.getElementById('vi5').innerHTML = `${cadastro.Rua}`;
+    document.getElementById('v5').value = `${cadastro.Rua}`; 
+    document.getElementById('vi6').innerHTML = `${cadastro.Numero}`;
+    document.getElementById('v6').value = `${cadastro.Numero}`; 
+    document.getElementById('vi7').innerHTML = `${cadastro.Bairro}`;
+    document.getElementById('v7').value = `${cadastro.Bairro}`; 
+    document.getElementById('vi8').innerHTML = `${cadastro.Cidade}`;
+    document.getElementById('v8').value = `${cadastro.Cidade}`; 
+    document.getElementById('vi9').innerHTML = `${cadastro.Estado}`;
+    document.getElementById('v9').value = `${cadastro.Estado}`; 
+    document.getElementById('vi10').innerHTML = `${cadastro.Cep}`;
+    document.getElementById('v10').value = `${cadastro.Cep}`; 
+}
+
+
+function cad2() {
+    const vinculo = {
+        Nome: document.getElementById("v1").value,
+        Documento: document.getElementById("v2").value,
+        Telefone: document.getElementById("v3").value,
+        Email: document.getElementById("v4").value,
+        Rua: document.getElementById("v5").value,
+        Numero: document.getElementById("v6").value,
+        Bairro: document.getElementById("v7").value,
+        Cidade: document.getElementById("v8").value,
+        Estado: document.getElementById("v9").value,
+        Cep: document.getElementById("v10").value,
+        CCurso: document.getElementById("v11").value,
+        Curso: document.getElementById("v12").value,
+        Duracao: document.getElementById("v13").value
+        };
+        exportarvincParaJSON(vinculo, `Aluno_${vinculo.Documento}_Curso_${vinculo.CCurso}.json`);
+    }
+
+    function exportarvincParaJSON(objeto, nome) { 
+    
+        const jsonString = JSON.stringify(objeto, null, 2);
+        const blob = new Blob([jsonString], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nome;
+        link.click();
+
+        URL.revokeObjectURL(url); // limpando a memória
+        document.getElementById("formvinc").reset(); // limpa o form
+    }
+
+
+    function importarvinc() { 
+    const leitor = new FileReader();
+    leitor.onload = () => exibirDados_vinc(JSON.parse(leitor.result)); 
+    leitor.readAsText(document.getElementById('arquivo3').files[0]);
+}
+
+function exibirDados_vinc(vinculo) {
+    document.getElementById('mostra2').innerHTML = 
+        `<p><b>Nome:</b> ${vinculo.Nome}</p>
+        <p><b>Documento:</b> ${vinculo.Documento}</p>
+        <p><b>Telefone/WhatsApp:</b> ${vinculo.Telefone}</p>
+        <p><b>E-mail:</b> ${vinculo.Email}</p>
+        <p><b>Rua:</b> ${vinculo.Rua}</p>
+        <p><b>Numero:</b> ${vinculo.Numero}</p>
+        <p><b>Bairro:</b> ${vinculo.Bairro}</p>
+        <p><b>Cidade:</b> ${vinculo.Cidade}</p>
+        <p><b>Estado:</b> ${vinculo.Estado}</p>
+        <p><b>CEP:</b> ${vinculo.Cep}</p>
+        <p><b>Código do Curso:</b> ${vinculo.CCurso}</p>
+        <p><b>Curso:</b> ${vinculo.Curso}</p>
+        <p><b>Duração:</b> ${vinculo.Duracao}</p>`;
+}
+    </script>
+
+</body>
+</html>

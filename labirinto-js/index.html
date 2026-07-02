@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Jogo</title>
+</head>
+<body>
+
+    <div id="zzz"><h1>LABIRINTO</h1></div>
+
+    <div id="www"><h2 id="tentativasTx"></h2></div>
+
+    <div id="vvv">
+        <h3 id="c">Começo</h3>
+        <h3 id="f">Fim</h3>
+    </div>
+
+    <div id="xxx">
+        <div id="yyy">
+            <table>
+                <tr>
+                    <td onmouseover="p1()" id="p1"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p42()" id="p42"></td>
+                    <td onmouseover="p43()" id="p43"></td>
+                    <td onmouseover="p44()" id="p44"></td>
+                    <td onmouseover="p45()" id="p45"></td>
+                    <td onmouseover="p46()" id="p46"></td>
+                    <td onmouseover="p47()" id="p47"></td>
+                    <td onmouseover="p48()" id="p48"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="p2()" id="p2"></td>
+                    <td onmouseover="p3()" id="p3"></td>
+                    <td onmouseover="p4()" id="p4"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p8()" id="p8"></td>
+                    <td onmouseover="p9()" id="p9"></td>
+                    <td onmouseover="p10()" id="p10"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p41()" id="p41"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p49()" id="p49"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p5()" id="p5"></td>
+                    <td onmouseover="p6()" id="p6"></td>
+                    <td onmouseover="p7()" id="p7"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p11()" id="p11"></td>
+                    <td onmouseover="p12()" id="p12"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p40()" id="p40"></td>
+                    <td onmouseover="p39()" id="p39"></td>
+                    <td onmouseover="p38()" id="p38"></td>
+                    <td onmouseover="p37()" id="p37"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p50()" id="p50"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p13()" id="p13"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p36()" id="p36"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p51()" id="p51"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p15()" id="p15"></td>
+                    <td onmouseover="p14()" id="p14"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p33()" id="p33"></td>
+                    <td onmouseover="p34()" id="p34"></td>
+                    <td onmouseover="p35()" id="p35"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p52()" id="p52"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p17()" id="p17"></td>
+                    <td onmouseover="p16()" id="p16"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p31()" id="p31"></td>
+                    <td onmouseover="p32()" id="p32"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p53()" id="p53"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p18()" id="p18"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p27()" id="p27"></td>
+                    <td onmouseover="p28()" id="p28"></td>
+                    <td onmouseover="p29()" id="p29"></td>
+                    <td onmouseover="p30()" id="p30"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p54()" id="p54"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p19()" id="p19"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p25()" id="p25"></td>
+                    <td onmouseover="p26()" id="p26"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p57()" id="p57"></td>
+                    <td onmouseover="p56()" id="p56"></td>
+                    <td onmouseover="p55()" id="p55"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p66()" id="p66"></td>
+                    <td onmouseover="p67()" id="p67"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p20()" id="p20"></td>
+                    <td onmouseover="p21()" id="p21"></td>
+                    <td onmouseover="p22()" id="p22"></td>
+                    <td onmouseover="p23()" id="p23"></td>
+                    <td onmouseover="p24()" id="p24"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p59()" id="p59"></td>
+                    <td onmouseover="p58()" id="p58"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p65()" id="p65"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+                <tr>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="errado()"></td>
+                    <td onmouseover="p60()" id="p60"></td>
+                    <td onmouseover="p61()" id="p61"></td>
+                    <td onmouseover="p62()" id="p62"></td>
+                    <td onmouseover="p63()" id="p63"></td>
+                    <td onmouseover="p64()" id="p64"></td>
+                    <td onmouseover="errado()"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <audio id="som">
+        <source type="audio/mpeg">
+    </audio>
+    
+</body>
+    <script>
+
+        let tentativas = localStorage.getItem("tentativas");
+        if (tentativas === null) {
+            tentativas = 0
+        }else {
+            tentativas = parseInt(tentativas);
+        }
+        tentativas += 1
+        document.getElementById("tentativasTx").innerText = "Tentativas: " + tentativas;
+
+        let memeAu = [
+            "memes/acaba.mp3",
+            "memes/calanguinho.mp3",
+            "memes/catmeme.mp3",
+            "memes/faaah.mp3",
+            "memes/fazOL.mp3",
+            "memes/madruga.mp3",
+            "memes/memeOhMyGod.mp3",
+            "memes/miau.mp3",
+            "memes/naoSobrou.mp3",
+            "memes/semAura.mp3",
+            "memes/trem.mp3",
+            "memes/brutal.mp3",
+            "memes/choraax.mp3",
+            "memes/delicia.mp3",
+            "memes/aaa.mp3",
+            "memes/bruuueh.mp3",
+            "memes/hello.mp3",
+            "memes/troll.mp3",
+            "memes/pou.mp3",
+            "memes/clash.mp3"
+        ];
+
+        let memeC = [
+            "comemoracoes/67.mp3",
+            "comemoracoes/aleatorio.mp3",
+            "comemoracoes/brasilSil.mp3",
+            "comemoracoes/messi.mp3",
+            "comemoracoes/neymar.mp3",
+            "comemoracoes/undaia.mp3",
+            "comemoracoes/gloria.mp3"
+        ]
+
+        let memeAl = memeAu[Math.floor(Math.random() * memeAu.length)];
+        let memeCAl = memeC[Math.floor(Math.random() * memeC.length)];
+
+        function p1(){
+            let td = document.getElementById('p1')
+            td.style.backgroundColor = "white"
+        }
+        function p2(){
+            let td = document.getElementById('p2')
+            td.style.backgroundColor = "white"
+        }
+        function p3(){
+            let td = document.getElementById('p3')
+            td.style.backgroundColor = "white"
+        }
+        function p4(){
+            let td = document.getElementById('p4')
+            td.style.backgroundColor = "white"
+        }
+        function p5(){
+            let td = document.getElementById('p5')
+            td.style.backgroundColor = "white"
+        }
+        function p6(){
+            let td = document.getElementById('p6')
+            td.style.backgroundColor = "white"
+        }
+        function p7(){
+            let td = document.getElementById('p7')
+            td.style.backgroundColor = "white"
+        }
+        function p8(){
+            let td = document.getElementById('p8')
+            td.style.backgroundColor = "white"
+        }
+        function p9(){
+            let td = document.getElementById('p9')
+            td.style.backgroundColor = "white"
+        }
+        function p10(){
+            let td = document.getElementById('p10')
+            td.style.backgroundColor = "white"
+        }
+        function p11(){
+            let td = document.getElementById('p11')
+            td.style.backgroundColor = "white"
+        }
+        function p12(){
+            let td = document.getElementById('p12')
+            td.style.backgroundColor = "white"
+        }
+        function p13(){
+            let td = document.getElementById('p13')
+            td.style.backgroundColor = "white"
+        }
+        function p14(){
+            let td = document.getElementById('p14')
+            td.style.backgroundColor = "white"
+        }
+        function p15(){
+            let td = document.getElementById('p15')
+            td.style.backgroundColor = "white"
+        }
+        function p16(){
+            let td = document.getElementById('p16')
+            td.style.backgroundColor = "white"
+        }
+        function p17(){
+            let td = document.getElementById('p17')
+            td.style.backgroundColor = "white"
+        }
+        function p18(){
+            let td = document.getElementById('p18')
+            td.style.backgroundColor = "white"
+        }
+        function p19(){
+            let td = document.getElementById('p19')
+            td.style.backgroundColor = "white"
+        }
+        function p20(){
+            let td = document.getElementById('p20')
+            td.style.backgroundColor = "white"
+        }
+        function p21(){
+            let td = document.getElementById('p21')
+            td.style.backgroundColor = "white"
+        }
+        function p22(){
+            let td = document.getElementById('p22')
+            td.style.backgroundColor = "white"
+        }
+        function p23(){
+            let td = document.getElementById('p23')
+            td.style.backgroundColor = "white"
+        }
+        function p24(){
+            let td = document.getElementById('p24')
+            td.style.backgroundColor = "white"
+        }
+        function p25(){
+            let td = document.getElementById('p25')
+            td.style.backgroundColor = "white"
+        }
+        function p26(){
+            let td = document.getElementById('p26')
+            td.style.backgroundColor = "white"
+        }
+        function p27(){
+            let td = document.getElementById('p27')
+            td.style.backgroundColor = "white"
+        }
+        let x = false
+        function p28(){
+            let td = document.getElementById('p28')
+            td.style.backgroundColor = "white"
+            x = true
+            return x
+        }
+        function p29(){
+            let td = document.getElementById('p29')
+            td.style.backgroundColor = "white"
+        }
+        function p30(){
+            let td = document.getElementById('p30')
+            td.style.backgroundColor = "white"
+        }
+        function p31(){
+            let td = document.getElementById('p31')
+            td.style.backgroundColor = "white"
+        }
+        function p32(){
+            let td = document.getElementById('p32')
+            td.style.backgroundColor = "white"
+        }
+        function p33(){
+            let td = document.getElementById('p33')
+            td.style.backgroundColor = "white"
+        }
+        function p34(){
+            let td = document.getElementById('p34')
+            td.style.backgroundColor = "white"
+        }
+        function p35(){
+            let td = document.getElementById('p35')
+            td.style.backgroundColor = "white"
+        }
+        function p36(){
+            let td = document.getElementById('p36')
+            td.style.backgroundColor = "white"
+        }
+        function p37(){
+            let td = document.getElementById('p37')
+            td.style.backgroundColor = "white"
+        }
+        function p38(){
+            let td = document.getElementById('p38')
+            td.style.backgroundColor = "white"
+        }
+        function p39(){
+            let td = document.getElementById('p39')
+            td.style.backgroundColor = "white"
+        }
+        function p40(){
+            let td = document.getElementById('p40')
+            td.style.backgroundColor = "white"
+        }
+        function p41(){
+            let td = document.getElementById('p41')
+            td.style.backgroundColor = "white"
+        }
+        function p42(){
+            let td = document.getElementById('p42')
+            td.style.backgroundColor = "white"
+        }
+        function p43(){
+            let td = document.getElementById('p43')
+            td.style.backgroundColor = "white"
+        }
+        function p44(){
+            let td = document.getElementById('p44')
+            td.style.backgroundColor = "white"
+        }
+        function p45(){
+            let td = document.getElementById('p45')
+            td.style.backgroundColor = "white"
+        }
+        function p46(){
+            let td = document.getElementById('p46')
+            td.style.backgroundColor = "white"
+        }
+        function p47(){
+            let td = document.getElementById('p47')
+            td.style.backgroundColor = "white"
+        }
+        function p48(){
+            let td = document.getElementById('p48')
+            td.style.backgroundColor = "white"
+        }
+        function p49(){
+            let td = document.getElementById('p49')
+            td.style.backgroundColor = "white"
+        }
+        function p50(){
+            let td = document.getElementById('p50')
+            td.style.backgroundColor = "white"
+        }
+        function p51(){
+            let td = document.getElementById('p51')
+            td.style.backgroundColor = "white"
+        }
+        function p52(){
+            let td = document.getElementById('p52')
+            td.style.backgroundColor = "white"
+        }
+        function p53(){
+            let td = document.getElementById('p53')
+            td.style.backgroundColor = "white"
+        }
+        function p54(){
+            let td = document.getElementById('p54')
+            td.style.backgroundColor = "white"
+        }
+        function p55(){
+            let td = document.getElementById('p55')
+            td.style.backgroundColor = "white"
+        }
+        function p56(){
+            let td = document.getElementById('p56')
+            td.style.backgroundColor = "white"
+        }
+        function p57(){
+            let td = document.getElementById('p57')
+            td.style.backgroundColor = "white"
+        }
+        function p58(){
+            let td = document.getElementById('p58')
+            td.style.backgroundColor = "white"
+        }
+        function p59(){
+            let td = document.getElementById('p59')
+            td.style.backgroundColor = "white"
+        }
+        function p60(){
+            let td = document.getElementById('p60')
+            td.style.backgroundColor = "white"
+        }
+        function p61(){
+            let td = document.getElementById('p61')
+            td.style.backgroundColor = "white"
+        }
+        function p62(){
+            let td = document.getElementById('p62')
+            td.style.backgroundColor = "white"
+        }
+        function p63(){
+            let td = document.getElementById('p63')
+            td.style.backgroundColor = "white"
+        }
+        function p64(){
+            let td = document.getElementById('p64')
+            td.style.backgroundColor = "white"
+        }
+        function p65(){
+            let td = document.getElementById('p65')
+            td.style.backgroundColor = "white"
+        }
+        function p66(){
+            let td = document.getElementById('p66')
+            td.style.backgroundColor = "white"
+        }
+        function p67(){
+            let td = document.getElementById('p67')
+            td.style.backgroundColor = "white"
+            if(x == true){
+                let audio = document.getElementById("som");
+                audio.src = memeCAl;
+                audio.currentTime = 0;
+                audio.play();
+
+                
+
+                setTimeout(() => {
+                    alert(`Você concluiu o labirinto com ${tentativas}. PARABENS!`)
+                    tentativas -= tentativas
+                    localStorage.setItem("tentativas", tentativas);
+                    location.reload()
+                }, 500);
+                
+            }else{
+                let audio = document.getElementById("som");
+                audio.src = memeAl;
+                audio.currentTime = 0;
+                audio.play();
+
+                localStorage.setItem("tentativas", tentativas);
+
+                setTimeout(() => {
+                    alert("Você concluiu o labirinto pelo caminho ERRADO! Tente novamente.")
+                    location.reload();
+                }, 500);
+            }
+        }
+
+        function errado(){ 
+            let audio = document.getElementById("som");
+            audio.src = memeAl;
+            audio.currentTime = 0;
+            audio.play();
+            localStorage.setItem("tentativas", tentativas);
+
+            setTimeout(() => {
+                alert("Caminho errado! Tente novamente.");
+                location.reload();
+            }, 500);
+        }
+        
+    </script>
+</html>
